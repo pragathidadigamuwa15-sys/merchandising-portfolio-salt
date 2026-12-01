@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pragathi Dadigamuwa | Procurement &amp; Supply Chain Dashboards</title>
+<meta name="description" content="Illustrative procurement and supply chain dashboards by Pragathi Dadigamuwa: PO approval, open-order tracking, supplier performance, quotation analysis, stocktake variance and replenishment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d2a33; --muted:#5b6b75; --line:#e3e7ea; --paper:#fbfaf7; --card:#ffffff;
+    --accent:#1f5f6b; --accent-soft:#e6f0f1; --warm:#b5542c;
+    --grid:#eceff1; --axis:#c9d0d4;
+    --s1:#257de0; --s2:#f47230; --s3:#00b894;
+    --good:#0aac23; --warning:#fbb315; --critical:#dc3c3d; --good-ink:#006c10; --warn-ink:#8a5a00; --crit-ink:#b42324;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:20px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+  nav b{font-family:Fraunces,serif;font-size:18px;margin-right:auto}
+  nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500}
+  nav a:hover{color:var(--accent)}
+  header{padding:68px 0 44px}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);font-weight:600}
+  h1{font-family:Fraunces,serif;font-size:clamp(34px,5vw,52px);line-height:1.08;margin:10px 0 18px;max-width:18ch}
+  h2{font-family:Fraunces,serif;font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0 0 8px}
+  h3{font-size:16px;margin:0 0 4px}
+  .lede{font-size:18px;color:var(--muted);max-width:64ch;margin:0 0 22px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+  .btn.primary{background:var(--accent);color:#fff}
+  .notice{margin-top:26px;font-size:14px;background:var(--accent-soft);border-radius:10px;padding:12px 16px;max-width:78ch;color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:34px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .stat strong{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--accent);line-height:1.1}
+  .stat span{font-size:13.5px;color:var(--muted)}
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:74ch;margin-bottom:22px}
+  .sec-head p{color:var(--muted);margin:0}
+  .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .sample{display:inline-block;font-size:11.5px;font-weight:600;color:var(--warm);border:1px solid #e8c9bb;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card + .card{margin-top:16px}
+  .card-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:4px}
+  .card-sub{font-size:14px;color:var(--muted);margin:0 0 14px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+  .how li{border-left:3px solid var(--accent);padding:2px 0 2px 12px;font-size:14.5px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi strong{display:block;font-size:26px;font-weight:600;line-height:1.1}
+  .kpi span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--axis);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  #tracker td:first-child{white-space:nowrap}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr:hover{background:#f6f8f9}
+  .scroll{overflow-x:auto}
+  .status{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;white-space:nowrap}
+  .status i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .st-good{color:var(--good-ink)} .st-good i{background:var(--good)}
+  .st-warn{color:var(--warn-ink)} .st-warn i{background:var(--warning)}
+  .st-crit{color:var(--crit-ink)} .st-crit i{background:var(--critical)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:0 0 6px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .sw.sq{border-radius:2px}
+  .sw.dia{width:9px;height:9px;transform:rotate(45deg);border-radius:1px;background:var(--ink)}
+  .sw.tick{width:2px;height:12px;border-radius:0;background:var(--ink)}
+  svg text{font-family:Inter,system-ui,sans-serif}
+  .chart{width:100%;display:block}
+  .xscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .xscroll .chart{min-width:680px}
+  @media (max-width:700px){.xscroll::after{content:'Swipe sideways to see the full chart →';display:block;font-size:12px;color:var(--muted);margin-top:4px}}
+  details{margin-top:10px;font-size:13.5px}
+  summary{cursor:pointer;color:var(--accent);font-weight:500}
+  details table{margin-top:8px;font-size:13px}
+  #tip{position:fixed;pointer-events:none;z-index:50;background:#1d2a33;color:#fff;font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transition:opacity .12s;max-width:240px}
+  #tip b{font-weight:600}
+  .flow-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+  footer{padding:46px 0 64px;border-top:1px solid var(--line)}
+  footer p{color:var(--muted);margin:4px 0}
+  @media (max-width:600px){header{padding:44px 0 30px} section{padding:40px 0} .card{padding:16px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <b>Pragathi Dadigamuwa</b>
+    <a href="#po">PO approval</a>
+    <a href="#tracker">Open orders</a>
+    <a href="#suppliers">Suppliers</a>
+    <a href="#quotes">Quotations</a>
+    <a href="#stock">Stock control</a>
+    <a href="#costing">Costing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Procurement &amp; supply chain · Work samples</div>
+    <h1>How I run purchasing, suppliers and stock</h1>
+    <p class="lede">These dashboards rebuild the tools and checks I used as a Product Development Merchandiser at Brandix Apparel Solutions (Sri Lanka) and as Duty Manager at Big Barrel (New Zealand): approving POs, tracking open orders, comparing supplier quotes, running stocktakes and setting reorder quantities.</p>
+    <div class="links">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="https://pragathidadigamuwa15-sys.github.io/buyer-portfolio/">Buyer portfolio</a>
+      <a class="btn" href="https://www.linkedin.com/in/pragathi-dadigamuwa">LinkedIn</a>
+    </div>
+    <p class="notice"><b>About the data:</b> every dashboard on this page uses <b>hypothetical sample data</b>, and supplier and product names are invented. They show my methods, not real company figures, which stay confidential to my former employers. The headline numbers just below are my real work volumes.</p>
+    <div class="stats">
+      <div class="stat"><strong>50+</strong><span>purchase orders approved per week</span></div>
+      <div class="stat"><strong>10+</strong><span>trim &amp; packaging suppliers managed</span></div>
+      <div class="stat"><strong>30+</strong><span>styles from sample to shipment (10,000+ units each)</span></div>
+      <div class="stat"><strong>200+</strong><span>retail product lines counted in stocktakes</span></div>
+      <div class="stat"><strong>1,000+</strong><span>online orders processed</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 1. PO APPROVAL -->
+<section id="po">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Purchasing control</span>
+      <h2>Purchase order approval workflow</h2>
+      <p>No trim or packaging PO went to a supplier without my sign-off. Each one was checked twice before release: against the bill of materials, then against the approved artwork.</p>
+    </div>
+    <div class="card">
+      <div class="xscroll"><svg class="chart" id="flow" viewBox="0 0 1040 250" role="img" aria-label="PO approval flow: PO generated in PLM, check against BOM, check against approved artwork, approve and release to supplier, supplier confirms, track in open-order tracker. Mismatches return to the merchant for correction."></svg></div>
+      <p class="flow-note">If a PO failed either check, it went back for correction and was checked again, so wrong quantities or outdated artwork never reached a supplier.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. OPEN ORDER TRACKER -->
+<section id="tracker">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Order tracking &amp; expediting</span>
+      <h2>Open-order tracker</h2>
+      <p>I kept every open PO in one tracker so late orders surfaced early, before they could hold up production.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><h3>Trims &amp; packaging: open purchase orders</h3><span class="sample">Sample data</span></div>
+      <p class="card-sub">Status = ex-factory date vs today. At-risk and late lines get a follow-up the same day.</p>
+      <div class="kpis">
+        <div class="kpi"><strong>48</strong><span>Open POs</span></div>
+        <div class="kpi"><strong>39</strong><span class="status st-good"><i></i>On track</span></div>
+        <div class="kpi"><strong>6</strong><span class="status st-warn"><i></i>At risk</span></div>
+        <div class="kpi"><strong>3</strong><span class="status st-crit"><i></i>Late</span></div>
+      </div>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>PO no.</th><th>Supplier</th><th>Item</th><th class="num">Qty</th><th>Ex-factory</th><th>Status</th><th>Next action</th></tr></thead>
+        <tbody>
+          <tr><td>PO-24117</td><td>Label Supplier A</td><td>Woven main label</td><td class="num">42,000</td><td>14 Mar</td><td><span class="status st-crit"><i></i>Late · 4 days</span></td><td>Chased supplier, confirmed new date 18 Mar, informed planning</td></tr>
+          <tr><td>PO-24121</td><td>Print Supplier C</td><td>Hang tag</td><td class="num">40,500</td><td>16 Mar</td><td><span class="status st-crit"><i></i>Late · 2 days</span></td><td>Partial shipment agreed so production can start</td></tr>
+          <tr><td>PO-24130</td><td>Pack Supplier D</td><td>Printed polybag</td><td class="num">38,000</td><td>19 Mar</td><td><span class="status st-warn"><i></i>At risk</span></td><td>Artwork re-approved; awaiting proof</td></tr>
+          <tr><td>PO-24133</td><td>Label Supplier B</td><td>Care label</td><td class="num">84,000</td><td>21 Mar</td><td><span class="status st-warn"><i></i>At risk</span></td><td>Raw material delay; check alternate approved supplier</td></tr>
+          <tr><td>PO-24136</td><td>Trim Supplier E</td><td>Heat-transfer label</td><td class="num">42,000</td><td>24 Mar</td><td><span class="status st-good"><i></i>On track</span></td><td>Pre-production sample approved</td></tr>
+          <tr><td>PO-24140</td><td>Label Supplier A</td><td>Size label</td><td class="num">42,000</td><td>26 Mar</td><td><span class="status st-good"><i></i>On track</span></td><td>None needed</td></tr>
+          <tr><td>PO-24142</td><td>Pack Supplier F</td><td>Inner box</td><td class="num">3,500</td><td>28 Mar</td><td><span class="status st-good"><i></i>On track</span></td><td>None needed</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SUPPLIER PERFORMANCE -->
+<section id="suppliers">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Supplier relationship management</span>
+      <h2>Supplier performance scorecard</h2>
+      <p>I tracked delivery against agreed dates for each supplier and raised repeat issues early, so problems were dealt with before the next season's orders.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><h3>On-time delivery by supplier, last season</h3><span class="sample">Sample data</span></div>
+      <p class="card-sub">% of PO lines delivered by the agreed ex-factory date. Target: 90%.</p>
+      <div class="xscroll"><svg class="chart" id="otd" role="img" aria-label="Bar chart of on-time delivery by supplier"></svg></div>
+      <details><summary>View data as table</summary><div id="otd-table"></div></details>
+      <ul class="how">
+        <li><b>What I did with it:</b> suppliers below target got a review of their lead times and a request for weekly status updates.</li>
+        <li><b>Also checked:</b> that every PO matched the latest approved artwork before release, which stopped reprints caused by outdated files.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. QUOTATIONS -->
+<section id="quotes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Sourcing &amp; negotiation</span>
+      <h2>Quotation comparison and negotiation</h2>
+      <p>When quotes came in above target cost, I compared 2–3 approved suppliers in Excel and went back to negotiate price, MOQ and lead time. In practice, most revised quotes landed at or under target.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><h3>Supplier quotes vs target cost, by trim item</h3><span class="sample">Sample data</span></div>
+      <p class="card-sub">Each quote shown as % of target unit cost (100% = on target). The diamond is the final negotiated price.</p>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--s1)"></i>Supplier 1 quote</span>
+        <span><i class="sw" style="background:var(--s2)"></i>Supplier 2 quote</span>
+        <span><i class="sw" style="background:var(--s3)"></i>Supplier 3 quote</span>
+        <span><i class="sw dia"></i>Negotiated price</span>
+        <span><i class="sw tick"></i>Target cost</span>
+      </div>
+      <div class="xscroll"><svg class="chart" id="quotes-chart" role="img" aria-label="Dot plot of supplier quotes as a percentage of target cost for five trim items"></svg></div>
+      <details><summary>View data as table</summary><div id="quotes-table"></div></details>
+      <ul class="how">
+        <li><b>4 of 5 items</b> ended at or under target after negotiation.</li>
+        <li><b>Heat-transfer label</b> stayed 4% over target. I accepted it because the supplier offered a shorter lead time, which protected the ship date.</li>
+        <li><b>Not just price:</b> I also negotiated MOQs and delivery schedules to match each style's bulk order.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. STOCK CONTROL -->
+<section id="stock">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Inventory control · Retail</span>
+      <h2>Stocktakes, receiving and replenishment</h2>
+      <p>In retail I changed how stock was handled: line-by-line invoice checks, section-by-section counts and same-day system updates. Discrepancies fell with each stocktake.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title"><h3>Stocktake variance over successive counts</h3><span class="sample">Sample data</span></div>
+        <p class="card-sub">Total units out (absolute difference between physical count and system), 200+ product lines.</p>
+        <svg class="chart" id="variance" role="img" aria-label="Line chart showing stocktake variance falling across eight stocktakes"></svg>
+        <details><summary>View data as table</summary><div id="variance-table"></div></details>
+      </div>
+      <div class="card">
+        <div class="card-title"><h3>Invoice vs goods received check</h3><span class="sample">Sample data</span></div>
+        <p class="card-sub">Every supplier invoice is matched line by line to what actually arrived before it's approved.</p>
+        <div class="scroll">
+        <table>
+          <thead><tr><th>Line</th><th class="num">Invoiced</th><th class="num">Received</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>RTD 10-pack, flavour A</td><td class="num">24</td><td class="num">24</td><td><span class="status st-good"><i></i>Match</span></td></tr>
+            <tr><td>Whisky 1L, brand B</td><td class="num">12</td><td class="num">10</td><td><span class="status st-crit"><i></i>Short 2: credit requested</span></td></tr>
+            <tr><td>Sparkling wine 750ml</td><td class="num">18</td><td class="num">18</td><td><span class="status st-good"><i></i>Match</span></td></tr>
+            <tr><td>Gin 700ml, brand C</td><td class="num">6</td><td class="num">6</td><td><span class="status st-warn"><i></i>1 damaged: raised with carrier</span></td></tr>
+            <tr><td>Craft beer 6-pack</td><td class="num">30</td><td class="num">30</td><td><span class="status st-good"><i></i>Match</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-title"><h3>Reorder recommendations for slow-selling lines</h3><span class="sample">Sample data</span></div>
+      <p class="card-sub">Sales trend over the last 8 weeks used to cut reorder quantities before overstock builds up.</p>
+      <div class="scroll">
+      <table id="reorder">
+        <thead><tr><th>Product</th><th>8-week unit sales</th><th class="num">Avg / week</th><th class="num">Current reorder</th><th class="num">Recommended</th><th>Reason</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. COSTING -->
+<section id="costing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Cost analysis</span>
+      <h2>Trim &amp; packaging costing sheet</h2>
+      <p>I built and checked costing sheets for each style so the trim and packaging cost per garment was accurate before customer sign-off.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><h3>Style SAMPLE-001: trim &amp; packaging cost per garment</h3><span class="sample">Sample data</span></div>
+      <p class="card-sub">Bulk order 12,000 units. Unit costs in USD.</p>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Component</th><th>Supplier</th><th class="num">Unit cost</th><th class="num">Qty / garment</th><th class="num">Cost / garment</th><th class="num">Bulk total</th></tr></thead>
+        <tbody>
+          <tr><td>Woven main label</td><td>Label Supplier A</td><td class="num">$0.059</td><td class="num">1</td><td class="num">$0.059</td><td class="num">$708</td></tr>
+          <tr><td>Care label</td><td>Label Supplier B</td><td class="num">$0.024</td><td class="num">2</td><td class="num">$0.048</td><td class="num">$576</td></tr>
+          <tr><td>Heat-transfer size label</td><td>Trim Supplier E</td><td class="num">$0.114</td><td class="num">1</td><td class="num">$0.114</td><td class="num">$1,368</td></tr>
+          <tr><td>Hang tag + fastener</td><td>Print Supplier C</td><td class="num">$0.088</td><td class="num">1</td><td class="num">$0.088</td><td class="num">$1,056</td></tr>
+          <tr><td>Printed polybag</td><td>Pack Supplier D</td><td class="num">$0.034</td><td class="num">1</td><td class="num">$0.034</td><td class="num">$408</td></tr>
+          <tr><td>Inner box (12 pcs)</td><td>Pack Supplier F</td><td class="num">$0.420</td><td class="num">0.083</td><td class="num">$0.035</td><td class="num">$420</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4"><b>Total trims &amp; packaging</b></td><td class="num"><b>$0.378</b></td><td class="num"><b>$4,536</b></td></tr></tfoot>
+      </table>
+      </div>
+      <ul class="how">
+        <li><b>Checks before sign-off:</b> quantity per garment matches the BOM, and unit costs match the latest supplier price list.</li>
+        <li><b>Watch-out:</b> MOQ above bulk need (e.g. 15,000 min vs 12,000 needed) gets negotiated down or the extra cost is flagged.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Pragathi Dadigamuwa · Auckland, New Zealand · Open work rights · Available immediately</p>
+    <p><a href="mailto:pragathidadigamuwa15@gmail.com">pragathidadigamuwa15@gmail.com</a> · <a href="tel:+64225446236">+64 22 544 6236</a></p>
+    <p><a href="https://www.linkedin.com/in/pragathi-dadigamuwa">LinkedIn</a> · <a href="https://pragathidadigamuwa15-sys.github.io/buyer-portfolio/">Buyer portfolio</a></p>
+    <p style="margin-top:14px;font-size:13px">All dashboards use hypothetical sample data to illustrate methods. No confidential employer or customer data is shown.</p>
+  </div>
+</footer>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const tip = document.getElementById('tip');
+function showTip(html, evt) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(evt.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  const y = evt.clientY - tip.offsetHeight - 12;
+  tip.style.left = x + 'px'; tip.style.top = (y < 8 ? evt.clientY + 16 : y) + 'px';
+}
+const hideTip = () => tip.style.opacity = 0;
+function hover(node, html) {
+  node.style.cursor = 'default';
+  node.addEventListener('mousemove', e => showTip(html, e));
+  node.addEventListener('mouseleave', hideTip);
+}
+function tableHTML(head, rows) {
+  return '<table><thead><tr>' + head.map((h, i) => `<th${i ? ' class="num"' : ''}>${h}</th>`).join('') +
+    '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map((c, i) => `<td${i ? ' class="num"' : ''}>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+}
+
+/* ---------- 1. Flow diagram ---------- */
+(function flow() {
+  const s = document.getElementById('flow');
+  const ink = css('--ink'), muted = css('--muted'), accent = css('--accent'), soft = css('--accent-soft'), line = css('--axis'), crit = css('--crit-ink');
+  const defs = el('defs', {}, s);
+  const mk = el('marker', {id: 'arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'}, defs);
+  el('path', {d: 'M0,0 L10,5 L0,10 z', fill: muted}, mk);
+  const W = 146, H = 66, y = 40, gap = 26;
+  const steps = [
+    ['PO generated', 'in PLM'], ['Check vs BOM', 'item, qty, spec'], ['Check vs artwork', 'latest approved'],
+    ['Approve &', 'release PO'], ['Supplier', 'confirms date'], ['Track in', 'open-order log']
+  ];
+  const xs = steps.map((_, i) => 12 + i * (W + gap));
+  steps.forEach(([a, b], i) => {
+    const key = i === 1 || i === 2;
+    el('rect', {x: xs[i], y, width: W, height: H, rx: 10, fill: key ? soft : '#fff', stroke: key ? accent : line, 'stroke-width': key ? 1.5 : 1}, s);
+    const t1 = el('text', {x: xs[i] + W / 2, y: y + 28, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: ink}, s); t1.textContent = a;
+    const t2 = el('text', {x: xs[i] + W / 2, y: y + 47, 'text-anchor': 'middle', 'font-size': 12.5, fill: muted}, s); t2.textContent = b;
+    if (i < steps.length - 1) el('line', {x1: xs[i] + W + 2, y1: y + H / 2, x2: xs[i + 1] - 3, y2: y + H / 2, stroke: muted, 'stroke-width': 1.5, 'marker-end': 'url(#arr)'}, s);
+  });
+  // return loop
+  const rx = 12, ry = 182, rw = 2 * W + gap + 166, rh = 46;
+  const rxx = xs[1] - 8;
+  el('rect', {x: rxx, y: ry, width: 2 * W + gap + 16, height: rh, rx: 10, fill: '#fff', stroke: crit, 'stroke-dasharray': '5 4'}, s);
+  const r1 = el('text', {x: rxx + (2 * W + gap + 16) / 2, y: ry + 28, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: crit}, s);
+  r1.textContent = 'Mismatch → returned for correction';
+  [1, 2].forEach(i => el('line', {x1: xs[i] + W / 2, y1: y + H + 2, x2: xs[i] + W / 2, y2: ry - 3, stroke: crit, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', 'marker-end': 'url(#arr)'}, s));
+  el('path', {d: `M${rxx} ${ry + rh / 2} H${xs[0] + W / 2} V${y + H + 4}`, fill: 'none', stroke: crit, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', 'marker-end': 'url(#arr)'}, s);
+  const lab = el('text', {x: xs[3] + W / 2, y: 26, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: accent}, s);
+  lab.textContent = 'My sign-off';
+  el('line', {x1: xs[3] + W / 2, y1: 30, x2: xs[3] + W / 2, y2: y - 2, stroke: accent, 'stroke-width': 1.3}, s);
+})();
+
+/* ---------- 2. Supplier OTD bars ---------- */
+(function otd() {
+  const data = [['Label Supplier A', 96], ['Pack Supplier F', 94], ['Label Supplier B', 92], ['Trim Supplier E', 89], ['Pack Supplier D', 85], ['Print Supplier C', 79]];
+  const target = 90, s = document.getElementById('otd');
+  const W = 960, rowH = 40, top = 26, left = 150, right = 110, H = top + data.length * rowH + 30;
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const x = v => left + (v / 100) * (W - left - right);
+  const grid = css('--grid'), axis = css('--axis'), muted = css('--muted'), ink = css('--ink');
+  [0, 25, 50, 75, 100].forEach(v => {
+    el('line', {x1: x(v), x2: x(v), y1: top - 6, y2: H - 26, stroke: grid}, s);
+    const t = el('text', {x: x(v), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: muted}, s); t.textContent = v + '%';
+  });
+  data.forEach(([name, v], i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const n = el('text', {x: left - 12, y: cy + 4, 'text-anchor': 'end', 'font-size': 13, fill: ink}, s); n.textContent = name;
+    const bw = x(v) - x(0), bh = 20;
+    const bar = el('path', {d: `M${x(0)} ${cy - bh / 2} H${x(0) + bw - 4} a4 4 0 0 1 4 4 V${cy + bh / 2 - 4} a4 4 0 0 1 -4 4 H${x(0)} Z`, fill: css('--s1')}, s);
+    const hit = el('rect', {x: x(0), y: cy - rowH / 2, width: W - left - right, height: rowH, fill: 'transparent'}, s);
+    const below = v < target;
+    hover(hit, `<b>${name}</b><br>On-time delivery: ${v}%<br>${below ? 'Below 90% target: review lead times' : 'Meets 90% target'}`);
+    const lbl = el('text', {x: (below ? Math.max(x(v), x(target)) : x(v)) + 8, y: cy + 4, 'font-size': 13, 'font-weight': 600, fill: below ? css('--crit-ink') : ink}, s);
+    lbl.textContent = v + '%' + (below ? '  ▲ below target' : '');
+  });
+  el('line', {x1: x(target), x2: x(target), y1: top - 10, y2: H - 26, stroke: ink, 'stroke-width': 1.5, 'stroke-dasharray': '4 3'}, s);
+  const tl = el('text', {x: x(target), y: top - 13, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: ink}, s); tl.textContent = 'Target 90%';
+  document.getElementById('otd-table').innerHTML = tableHTML(['Supplier', 'On-time delivery'], data.map(([n, v]) => [n, v + '%']));
+})();
+
+/* ---------- 3. Quotes dot plot ---------- */
+(function quotes() {
+  const items = [
+    {n: 'Woven main label', t: 0.060, q: [0.072, 0.066, 0.081], f: 0.059},
+    {n: 'Care label', t: 0.025, q: [0.028, 0.031, 0.026], f: 0.024},
+    {n: 'Hang tag', t: 0.090, q: [0.098, 0.112, 0.094], f: 0.088},
+    {n: 'Printed polybag', t: 0.035, q: [0.034, 0.039, 0.041], f: 0.034},
+    {n: 'Heat-transfer label', t: 0.110, q: [0.126, 0.119, 0.131], f: 0.114},
+  ];
+  const s = document.getElementById('quotes-chart');
+  const W = 960, rowH = 52, top = 14, left = 160, right = 40, H = top + items.length * rowH + 34;
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const lo = 85, hi = 140, x = p => left + (p - lo) / (hi - lo) * (W - left - right);
+  const grid = css('--grid'), muted = css('--muted'), ink = css('--ink'), surf = '#ffffff';
+  const cols = [css('--s1'), css('--s2'), css('--s3')];
+  [90, 100, 110, 120, 130, 140].forEach(v => {
+    el('line', {x1: x(v), x2: x(v), y1: top, y2: H - 28, stroke: grid}, s);
+    const t = el('text', {x: x(v), y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: muted}, s); t.textContent = v + '%';
+  });
+  el('line', {x1: x(100), x2: x(100), y1: top - 4, y2: H - 28, stroke: ink, 'stroke-width': 1.5}, s);
+  const pct = (v, t) => Math.round(v / t * 1000) / 10;
+  items.forEach((it, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const n = el('text', {x: left - 14, y: cy + 4, 'text-anchor': 'end', 'font-size': 13, fill: ink}, s); n.textContent = it.n;
+    const ps = it.q.map(v => pct(v, it.t)), pf = pct(it.f, it.t);
+    el('line', {x1: x(Math.min(...ps, pf)), x2: x(Math.max(...ps, pf)), y1: cy, y2: cy, stroke: css('--axis'), 'stroke-width': 2}, s);
+    ps.forEach((p, k) => {
+      const c = el('circle', {cx: x(p), cy, r: 6.5, fill: cols[k], stroke: surf, 'stroke-width': 2}, s);
+      const hit = el('circle', {cx: x(p), cy, r: 13, fill: 'transparent'}, s);
+      hover(hit, `<b>${it.n}</b><br>Supplier ${k + 1} quote: $${it.q[k].toFixed(3)}<br>${p}% of target ($${it.t.toFixed(3)})`);
+    });
+    const d = 7.5;
+    el('path', {d: `M${x(pf)} ${cy - d} L${x(pf) + d} ${cy} L${x(pf)} ${cy + d} L${x(pf) - d} ${cy} Z`, fill: ink, stroke: surf, 'stroke-width': 2}, s);
+    const hitf = el('circle', {cx: x(pf), cy, r: 13, fill: 'transparent'}, s);
+    hover(hitf, `<b>${it.n}</b><br>Negotiated: $${it.f.toFixed(3)}<br>${pf}% of target${pf <= 100 ? ' (at/under target)' : ' (over target)'}`);
+    const lab = el('text', {x: x(pf), y: cy - 12, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: pf <= 100 ? css('--good-ink') : css('--crit-ink')}, s);
+    lab.textContent = pf + '%';
+  });
+  document.getElementById('quotes-table').innerHTML = tableHTML(
+    ['Item', 'Target', 'Supplier 1', 'Supplier 2', 'Supplier 3', 'Negotiated'],
+    items.map(it => [it.n, '$' + it.t.toFixed(3), ...it.q.map(v => '$' + v.toFixed(3)), '$' + it.f.toFixed(3)]));
+})();
+
+/* ---------- 4. Stocktake variance line ---------- */
+(function variance() {
+  const data = [142, 118, 97, 81, 66, 52, 44, 38];
+  const s = document.getElementById('variance');
+  const W = 520, H = 280, l = 44, r = 20, t = 20, b = 36;
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const x = i => l + i * (W - l - r) / (data.length - 1), y = v => t + (1 - v / 160) * (H - t - b);
+  const grid = css('--grid'), muted = css('--muted'), ink = css('--ink'), c = css('--s1');
+  [0, 40, 80, 120, 160].forEach(v => {
+    el('line', {x1: l, x2: W - r, y1: y(v), y2: y(v), stroke: grid}, s);
+    const tt = el('text', {x: l - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11.5, fill: muted}, s); tt.textContent = v;
+  });
+  data.forEach((_, i) => { const tt = el('text', {x: x(i), y: H - 14, 'text-anchor': 'middle', 'font-size': 11.5, fill: muted}, s); tt.textContent = 'Count ' + (i + 1); });
+  el('path', {d: data.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join(' '), fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round'}, s);
+  const dots = data.map((v, i) => el('circle', {cx: x(i), cy: y(v), r: 4.5, fill: c, stroke: '#fff', 'stroke-width': 2}, s));
+  [[0, 'start'], [data.length - 1, 'end']].forEach(([i, anc]) => {
+    const tt = el('text', {x: x(i) + (anc === 'start' ? 8 : -2), y: y(data[i]) - 10, 'text-anchor': anc, 'font-size': 12.5, 'font-weight': 600, fill: ink}, s);
+    tt.textContent = data[i] + ' units';
+  });
+  const note = el('text', {x: W - r, y: t + 8, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: css('--good-ink')}, s);
+  note.textContent = '▼ 73% lower than first count';
+  const cross = el('line', {y1: t, y2: H - b, stroke: css('--axis'), 'stroke-width': 1, opacity: 0}, s);
+  const ov = el('rect', {x: l, y: t, width: W - l - r, height: H - t - b, fill: 'transparent'}, s);
+  ov.addEventListener('mousemove', e => {
+    const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    const lx = p.matrixTransform(s.getScreenCTM().inverse()).x;
+    const i = Math.max(0, Math.min(data.length - 1, Math.round((lx - l) / ((W - l - r) / (data.length - 1)))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 1);
+    dots.forEach((d, k) => d.setAttribute('r', k === i ? 6.5 : 4.5));
+    showTip(`<b>Stocktake ${i + 1}</b><br>${data[i]} units out${i ? ` (${data[i] - data[i - 1]} vs previous)` : ''}`, e);
+  });
+  ov.addEventListener('mouseleave', () => { hideTip(); cross.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('r', 4.5)); });
+  document.getElementById('variance-table').innerHTML = tableHTML(['Stocktake', 'Units out'], data.map((v, i) => ['Count ' + (i + 1), v]));
+})();
+
+/* ---------- 5. Reorder table with sparklines ---------- */
+(function reorder() {
+  const rows = [
+    ['Whisky 1L, brand D', [9, 8, 8, 6, 5, 5, 4, 3], 12, 6, 'Sales down ~65% over 8 weeks'],
+    ['RTD 12-pack, flavour E', [22, 20, 17, 15, 14, 12, 11, 10], 24, 12, 'Steady decline since new flavour launched'],
+    ['Red wine 750ml, brand F', [7, 6, 7, 5, 4, 4, 3, 3], 12, 6, 'End of season; slower movement'],
+    ['Liqueur 700ml, brand G', [4, 3, 3, 2, 2, 2, 1, 1], 6, 2, 'Low rate of sale; avoid overstock'],
+  ];
+  const tb = document.querySelector('#reorder tbody'), c = css('--s1');
+  rows.forEach(([name, sales, cur, rec, why]) => {
+    const tr = document.createElement('tr');
+    const avg = (sales.reduce((a, b) => a + b, 0) / sales.length).toFixed(1);
+    tr.innerHTML = `<td>${name}</td><td></td><td class="num">${avg}</td><td class="num">${cur}</td><td class="num"><b>${rec}</b></td><td>${why}</td>`;
+    const s = el('svg', {viewBox: '0 0 120 30', width: 120, height: 30, role: 'img', 'aria-label': `${name} weekly sales: ${sales.join(', ')}`});
+    const mx = Math.max(...sales), xx = i => 4 + i * 112 / 7, yy = v => 26 - v / mx * 22;
+    el('path', {d: sales.map((v, i) => (i ? 'L' : 'M') + xx(i) + ' ' + yy(v)).join(' '), fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round'}, s);
+    el('circle', {cx: xx(7), cy: yy(sales[7]), r: 3, fill: c}, s);
+    hover(s, `<b>${name}</b><br>Weekly units: ${sales.join(', ')}`);
+    tr.children[1].appendChild(s);
+    tb.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
